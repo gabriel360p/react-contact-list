@@ -189,7 +189,6 @@ export const ContactsSection = styled.section`
   width: 100%;
   flex-direction: column;
   gap: 1.5rem;
-  /* background-color: red; */
 `;
 
 export const SectionHeader = styled.div`
@@ -220,7 +219,7 @@ export const DivContactsInfos = styled.div`
 export const ContactsGrid = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+
 `;
 
 export const ContactCard = styled.div`

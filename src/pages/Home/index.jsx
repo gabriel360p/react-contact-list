@@ -85,20 +85,6 @@ function Home() {
     }
   }
 
-  // function handleUpdateSearch(e, id, field) {
-  //   setContactsSearch((prev) => {
-  //     return prev.map((contact) => {
-  //       if (contact.id === id) {
-  //         return {
-  //           ...contact,
-  //           [field]: e.target.value,
-  //         };
-  //       }
-
-  //       return contact;
-  //     });
-  //   });
-  // }
   function search() {
     if (searchInput.current.value.trim()) {
       let results = contacts.filter((contact) =>
@@ -201,9 +187,11 @@ function Home() {
               {contactsSearch
                 ? contactsSearch.map((contactsSearch) => (
                     <ContactCard key={contactsSearch.id}>
-                      <>{contactsSearch.name.charAt(0).toUpperCase()}</>
+                      <ContactAvatar>
+                        {contactsSearch.name.charAt(0).toUpperCase()}
+                      </ContactAvatar>
 
-                      <contactsSearchInfo>
+                      <ContactInfo>
                         <Input
                           value={contactsSearch.name}
                           onChange={(e) =>
@@ -225,7 +213,7 @@ function Home() {
                             handleUpdate(e, contactsSearch.id, "number")
                           }
                         />
-                      </contactsSearchInfo>
+                      </ContactInfo>
 
                       <CardActions>
                         <DeleteButton onClick={() => erase(contactsSearch.id)}>
@@ -276,6 +264,7 @@ function Home() {
                   ))}
             </ContactsGrid>
           </DivContactsInfos>
+                  
         </ContactsSection>
       </Main>
     </Container>
