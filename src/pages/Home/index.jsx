@@ -66,13 +66,17 @@ function Home() {
   }
 
   function search() {
-    let results = contacts.filter((contact) =>
-      contact.name
-        .toLowerCase()
-        .includes(searchInput.current.value.toLowerCase().trim()),
-    );
+    if (searchInput.current.value.trim()) {
+      let results = contacts.filter((contact) =>
+        contact.name
+          .toLowerCase()
+          .includes(searchInput.current.value.toLowerCase().trim()),
+      );
 
-    setContactsSearch(results);
+      setContactsSearch(results);
+    } else {
+      setContactsSearch([]);
+    }
   }
 
   function add() {
