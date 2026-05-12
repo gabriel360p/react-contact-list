@@ -186,8 +186,10 @@ export const SecondaryButton = styled.button`
 
 export const ContactsSection = styled.section`
   display: flex;
+  width: 100%;
   flex-direction: column;
   gap: 1.5rem;
+  /* background-color: red; */
 `;
 
 export const SectionHeader = styled.div`
@@ -204,9 +206,20 @@ export const ContactCount = styled.span`
   color: #94a3b8;
 `;
 
-export const ContactsGrid = styled.div`
+export const DivContactsInfos = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+ justify-content: center;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const ContactsGrid = styled.div`
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
 `;
 

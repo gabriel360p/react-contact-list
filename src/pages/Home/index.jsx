@@ -1,4 +1,5 @@
 import {
+  DivContactsInfos,
   Container,
   Main,
   Header,
@@ -46,6 +47,10 @@ function Home() {
 
   function erase(id) {
     let data = contacts.filter((contact) => contact.id !== id);
+    if (contactsSearch) {
+      let data = contactsSearch.filter((contact) => contact.id !== id);
+      setContactsSearch(data);
+    }
 
     setContacts(data);
   }
@@ -63,8 +68,37 @@ function Home() {
         return contact;
       });
     });
+
+    if (contactsSearch) {
+      setContactsSearch((prev) => {
+        return prev.map((contact) => {
+          if (contact.id === id) {
+            return {
+              ...contact,
+              [field]: e.target.value,
+            };
+          }
+
+          return contact;
+        });
+      });
+    }
   }
 
+  // function handleUpdateSearch(e, id, field) {
+  //   setContactsSearch((prev) => {
+  //     return prev.map((contact) => {
+  //       if (contact.id === id) {
+  //         return {
+  //           ...contact,
+  //           [field]: e.target.value,
+  //         };
+  //       }
+
+  //       return contact;
+  //     });
+  //   });
+  // }
   function search() {
     if (searchInput.current.value.trim()) {
       let results = contacts.filter((contact) =>
@@ -161,84 +195,87 @@ function Home() {
           </SectionHeader>
 
           {/* RESULTADO DA BUSCA */}
+          <SectionTitle>Resultado da Busca</SectionTitle>
+          <DivContactsInfos>
+            <ContactsGrid>
+              {contactsSearch
+                ? contactsSearch.map((contactsSearch) => (
+                    <ContactCard key={contactsSearch.id}>
+                      <>{contactsSearch.name.charAt(0).toUpperCase()}</>
 
-          {contactsSearch.length > 0 && (
-            <>
-              <SectionTitle>Resultado da Busca</SectionTitle>
+                      <contactsSearchInfo>
+                        <Input
+                          value={contactsSearch.name}
+                          onChange={(e) =>
+                            handleUpdate(e, contactsSearch.id, "name")
+                          }
+                        />
 
-              <ContactsGrid>
-                {contactsSearch.map((contact) => (
-                  <ContactCard key={contact.id}>
-                    <ContactAvatar>
-                      {contact.name.charAt(0).toUpperCase()}
-                    </ContactAvatar>
+                        <Input
+                          value={contactsSearch.email}
+                          onChange={(e) =>
+                            handleUpdate(e, contactsSearch.id, "email")
+                          }
+                        />
 
-                    <ContactInfo>
-                      <Input
-                        value={contact.name}
-                        onChange={(e) => handleUpdate(e, contact.id, "name")}
-                      />
+                        <Input
+                          type="number"
+                          value={contactsSearch.number}
+                          onChange={(e) =>
+                            handleUpdate(e, contactsSearch.id, "number")
+                          }
+                        />
+                      </contactsSearchInfo>
 
-                      <Input
-                        value={contact.email}
-                        onChange={(e) => handleUpdate(e, contact.id, "email")}
-                      />
+                      <CardActions>
+                        <DeleteButton onClick={() => erase(contactsSearch.id)}>
+                          <i className="fa-solid fa-trash"></i>
+                        </DeleteButton>
+                      </CardActions>
+                    </ContactCard>
+                  ))
+                : ""}
+            </ContactsGrid>
 
-                      <Input
-                        type="number"
-                        value={contact.number}
-                        onChange={(e) => handleUpdate(e, contact.id, "number")}
-                      />
-                    </ContactInfo>
+            {/* CONTATOS SALVOS */}
+            <ContactsGrid>
+              {contacts.length === 0
+                ? "Nenhum contato encontrado"
+                : contacts.map((contact) => (
+                    <ContactCard key={contact.id}>
+                      <ContactAvatar>
+                        {contact.name.charAt(0).toUpperCase()}
+                      </ContactAvatar>
 
-                    <CardActions>
-                      <DeleteButton onClick={() => erase(contact.id)}>
-                        <i className="fa-solid fa-trash"></i>
-                      </DeleteButton>
-                    </CardActions>
-                  </ContactCard>
-                ))}
-              </ContactsGrid>
-            </>
-          )}
+                      <ContactInfo>
+                        <Input
+                          value={contact.name}
+                          onChange={(e) => handleUpdate(e, contact.id, "name")}
+                        />
 
-          {/* CONTATOS SALVOS */}
+                        <Input
+                          value={contact.email}
+                          onChange={(e) => handleUpdate(e, contact.id, "email")}
+                        />
 
-          <ContactsGrid>
-            {contacts.length === 0
-              ? "Nenhum contato encontrado"
-              : contacts.map((contact) => (
-                  <ContactCard key={contact.id}>
-                    <ContactAvatar>
-                      {contact.name.charAt(0).toUpperCase()}
-                    </ContactAvatar>
+                        <Input
+                          type="number"
+                          value={contact.number}
+                          onChange={(e) =>
+                            handleUpdate(e, contact.id, "number")
+                          }
+                        />
+                      </ContactInfo>
 
-                    <ContactInfo>
-                      <Input
-                        value={contact.name}
-                        onChange={(e) => handleUpdate(e, contact.id, "name")}
-                      />
-
-                      <Input
-                        value={contact.email}
-                        onChange={(e) => handleUpdate(e, contact.id, "email")}
-                      />
-
-                      <Input
-                        type="number"
-                        value={contact.number}
-                        onChange={(e) => handleUpdate(e, contact.id, "number")}
-                      />
-                    </ContactInfo>
-
-                    <CardActions>
-                      <DeleteButton onClick={() => erase(contact.id)}>
-                        <i className="fa-solid fa-trash"></i>
-                      </DeleteButton>
-                    </CardActions>
-                  </ContactCard>
-                ))}
-          </ContactsGrid>
+                      <CardActions>
+                        <DeleteButton onClick={() => erase(contact.id)}>
+                          <i className="fa-solid fa-trash"></i>
+                        </DeleteButton>
+                      </CardActions>
+                    </ContactCard>
+                  ))}
+            </ContactsGrid>
+          </DivContactsInfos>
         </ContactsSection>
       </Main>
     </Container>
