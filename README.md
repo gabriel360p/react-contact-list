@@ -1,16 +1,117 @@
-# React + Vite
+# Lista de Contatos — React CRUD
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Um projeto de gerenciamento de contatos desenvolvido com React, utilizando CRUD completo, persistência de dados com `localStorage`, busca dinâmica e edição em tempo real.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Funcionalidades
 
-## React Compiler
+✅ Adicionar contatos
+✅ Editar contatos em tempo real
+✅ Remover contatos
+✅ Buscar contatos dinamicamente
+✅ Persistência de dados com `localStorage`
+✅ Interface responsiva
+✅ Atualização automática da interface com React State
+✅ Validação simples dos formulários
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+# 🛠️ Tecnologias Utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React
+* JavaScript
+* Styled-Components
+* LocalStorage API
+* Hooks (`useState`, `useEffect`, `useRef`)
+
+---
+
+# ⚙️ Conceitos Estudados
+
+Este projeto foi criado com foco em praticar conceitos fundamentais do React:
+
+* Componentização
+* Renderização reativa
+* Ciclo de vida do State
+* Controlled Inputs
+* Manipulação de Arrays
+* `map()`
+* `filter()`
+* Atualização imutável
+* Persistência de dados
+* Eventos
+* Re-renderização automática
+
+---
+
+## 🗂️ Manipulação de Arrays
+
+Uso de:
+
+```js
+map()
+filter()
+find()
+```
+
+para atualizar, buscar e remover contatos.
+
+---
+
+# 📦 Instalação
+
+Clone o projeto:
+
+```bash
+https://github.com/gabriel360p/react-contact-list.git
+```
+
+Entre na pasta:
+
+```bash
+cd react-contact-list
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie o projeto:
+
+```bash
+npm run dev
+```
+
+---
+
+# 🎯 Objetivo do Projeto
+
+Esse projeto foi desenvolvido como prática de estudos para aprofundar conhecimentos em React, especialmente:
+
+* gerenciamento de estado
+* renderização
+* CRUD
+* persistência de dados
+* lógica com arrays
+* arquitetura de componentes
+
+---
+
+# 📌 Melhorias Futuras
+
+* [ ] Modal de confirmação ao deletar
+* [ ] Favoritar contatos
+* [ ] Upload de foto de perfil
+* [ ] Integração com API
+* [ ] Responsividade avançada
+* [ ] Dark mode
+* [ ] Validação avançada de formulários
+
+---
+
+# 👨‍💻 Autor
+
+Desenvolvido por Gabriel Costa 🚀
