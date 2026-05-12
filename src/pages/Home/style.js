@@ -202,6 +202,7 @@ export const SectionTitle = styled.h2`
 `;
 
 export const ContactCount = styled.span`
+  padding-inline:10px;
   color: #94a3b8;
 `;
 
@@ -219,7 +220,6 @@ export const DivContactsInfos = styled.div`
 export const ContactsGrid = styled.div`
   display: flex;
   flex-direction: column;
-
 `;
 
 export const ContactCard = styled.div`

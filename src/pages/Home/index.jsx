@@ -174,16 +174,13 @@ function Home() {
         </FormCard>
 
         <ContactsSection>
-          <SectionHeader>
-            <SectionTitle>Contatos</SectionTitle>
-
-            <ContactCount>{contacts.length}</ContactCount>
-          </SectionHeader>
-
           {/* RESULTADO DA BUSCA */}
-          <SectionTitle>Resultado da Busca</SectionTitle>
           <DivContactsInfos>
             <ContactsGrid>
+              <SectionHeader>
+                <SectionTitle>Resultados da busca</SectionTitle>
+                {contactsSearch.length > 0 ? contactsSearch.length : ""}
+              </SectionHeader>
               {contactsSearch
                 ? contactsSearch.map((contactsSearch) => (
                     <ContactCard key={contactsSearch.id}>
@@ -227,6 +224,9 @@ function Home() {
 
             {/* CONTATOS SALVOS */}
             <ContactsGrid>
+              <SectionHeader>
+                <SectionTitle>Contatos</SectionTitle>
+              </SectionHeader>
               {contacts.length === 0
                 ? "Nenhum contato encontrado"
                 : contacts.map((contact) => (
@@ -264,7 +264,6 @@ function Home() {
                   ))}
             </ContactsGrid>
           </DivContactsInfos>
-                  
         </ContactsSection>
       </Main>
     </Container>
